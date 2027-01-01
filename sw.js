@@ -1,7 +1,7 @@
 // Service worker: el programa funciona sin conexión tras la primera carga.
 // Solo cachea los archivos del propio programa; nunca datos de salud
 // (esos viven en IndexedDB y no pasan por la red).
-const CACHE = 'saludapp-web-v1.0.0';
+const CACHE = 'saludapp-web-v1.0.1';
 const ASSETS = [
   '.', 'index.html', 'manifest.webmanifest',
   'css/styles.css',

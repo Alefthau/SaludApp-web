@@ -7,7 +7,7 @@ import { formatDate, formatDateTime, todayIso, nowTime, showValue, num, driveLin
 import { lineChart } from './charts.js';
 import { t, setLang, getLang } from './i18n.js';
 
-export const VERSION = '1.0.0';
+export const VERSION = '1.0.1';
 
 const $ = sel => document.querySelector(sel);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -812,6 +812,7 @@ async function init() {
     $('#menuBtn').setAttribute('aria-expanded', String(open));
   };
   $('#scrim').onclick = closeNav;
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeNav(); });
   window.addEventListener('hashchange', render);
   await loadState();
   db.requestPersistence();
